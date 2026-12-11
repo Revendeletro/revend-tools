@@ -743,6 +743,12 @@ const catalog = [
                 "iPhone 18 Pro Max 1TB (SC)",
                 "iPhone 18 Pro Max 2TB (SC)",
             ]},
+            // ⚠️ Novo grupo no final do array; "ordem" exibe logo após o iPhone 18 Lacrado
+            { title: "iPhone Duo — LACRADO · Garantia 1 ano Apple", ordem: 0.5, items: [
+                "iPhone Duo 256GB",
+                "iPhone Duo 512GB",
+                "iPhone Duo 1TB",
+            ]},
         ]
     },
     {
@@ -921,6 +927,11 @@ const catalog = [
                 "Apple Watch Ultra 2 49mm",
                 "Apple Watch Ultra 3 49mm",
             ]},
+            // ⚠️ Novo grupo no final do array; "ordem" exibe logo após S10 / S11
+            { title: "Apple Watch S12 — LACRADO · Garantia 1 ano Apple", ordem: 3.5, items: [
+                "Apple Watch S12 42mm GPS",
+                "Apple Watch S12 46mm GPS",
+            ]},
         ]
     },
     {
@@ -1021,6 +1032,13 @@ const catalog = [
             ]},
             // ⚠️ Novo grupo no final do array; "ordem" só muda a posição na tela
             { title: "MacBook Neo — LACRADO · Garantia 1 ano Apple", ordem: 0.5, rotaNome: /\bneo\b/i, items: [
+            ]},
+            // ⚠️ Novos grupos no final do array (índices 5 e 6); exibidos depois do MacBook Pro
+            { title: "Magic Mouse — LACRADO · Garantia 1 ano Apple", ordem: 2.5, items: [
+                "Magic Mouse USB-C",
+            ]},
+            { title: "Magic Trackpad — LACRADO · Garantia 1 ano Apple", ordem: 2.6, items: [
+                "Magic Trackpad USB-C",
             ]},
         ]
     },
@@ -1609,6 +1627,7 @@ function paleta(tabId, itemName) {
     if (tabId === 'acessorios') return null; // acessórios nunca têm cores
     if (tabId === 'watch') return 'watch';
     if (/PENCIL/.test(n))  return null;   // Apple Pencil — sem variação de cor
+    if (/MAGIC (MOUSE|TRACKPAD)/.test(n)) return null; // Magic Mouse / Trackpad — sem variação de cor
     if (tabId === 'ipad')  return 'ipad';
     if (tabId === 'mac')   return 'mac';
     // iPhones
